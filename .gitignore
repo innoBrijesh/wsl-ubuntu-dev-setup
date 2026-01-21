@@ -1,0 +1,41 @@
+# Brijesh-DevAgent: WSL Ubuntu Dev Setup
+# .gitignore
+
+# Local overrides (machine-specific)
+*.local
+.zshrc.local
+.gitconfig.local
+
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Backups
+*.bak
+*.backup
+*.bak.*
+
+# Temp files
+*.tmp
+*.temp
+.cache/
+
+# Archives
+*.zip
+*.tar.gz
+*.tar.bz2
+

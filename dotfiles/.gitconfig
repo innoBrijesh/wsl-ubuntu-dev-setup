@@ -1,0 +1,374 @@
+#===============================================================================
+#
+#   BRIJESH-DEVAGENT: Git Configuration
+#   
+#   Production-ready Git configuration with sensible defaults.
+#   User-specific settings (name, email) should be in ~/.gitconfig.local
+#
+#   Author: Brijesh-DevAgent
+#   Version: 1.0.0
+#
+#===============================================================================
+
+# ============================================================================
+# INCLUDE LOCAL CONFIG (for machine-specific settings)
+# ============================================================================
+
+[include]
+    path = ~/.gitconfig.local
+
+# ============================================================================
+# CORE SETTINGS
+# ============================================================================
+
+[core]
+    # Default editor
+    editor = vim
+    
+    # Line endings: convert to LF on commit, keep LF on checkout
+    autocrlf = input
+    eol = lf
+    
+    # Pager with color support
+    pager = less -FRX
+    
+    # Use .gitignore_global for global ignores
+    excludesfile = ~/.gitignore_global
+    
+    # File mode changes
+    filemode = false
+    
+    # Increase buffer for large repos
+    packedGitLimit = 512m
+    packedGitWindowSize = 512m
+    
+    # Compression level
+    compression = 9
+    
+    # Quote path for non-ASCII filenames
+    quotepath = false
+    
+    # Trust file stat info
+    trustctime = false
+    
+    # Prevent problems with unicode
+    precomposeunicode = true
+
+# ============================================================================
+# INIT SETTINGS
+# ============================================================================
+
+[init]
+    # Default branch name for new repos
+    defaultBranch = main
+
+# ============================================================================
+# PULL/PUSH/FETCH SETTINGS
+# ============================================================================
+
+[pull]
+    # Merge by default (set to 'true' for rebase)
+    rebase = false
+
+[push]
+    # Push current branch to its upstream
+    default = current
+    
+    # Auto-setup remote tracking
+    autoSetupRemote = true
+    
+    # Push tags automatically
+    followTags = true
+
+[fetch]
+    # Remove deleted remote branches
+    prune = true
+    
+    # Remove deleted remote tags
+    pruneTags = true
+    
+    # Parallel fetching
+    parallel = 4
+
+# ============================================================================
+# BRANCH SETTINGS
+# ============================================================================
+
+[branch]
+    # Auto-setup tracking for new branches
+    autoSetupMerge = always
+    
+    # Sort branches by most recent commit
+    sort = -committerdate
+
+# ============================================================================
+# MERGE SETTINGS
+# ============================================================================
+
+[merge]
+    # Show common ancestor in conflicts
+    conflictstyle = diff3
+    
+    # Include summary in merge commits
+    summary = true
+    
+    # Merge tool
+    tool = vimdiff
+
+# ============================================================================
+# REBASE SETTINGS
+# ============================================================================
+
+[rebase]
+    # Auto-stash before rebase
+    autoStash = true
+    
+    # Auto-squash fixup commits
+    autoSquash = true
+
+# ============================================================================
+# DIFF SETTINGS
+# ============================================================================
+
+[diff]
+    # Better diff algorithm
+    algorithm = histogram
+    
+    # Detect renames and copies
+    renames = copies
+    
+    # Show submodule changes
+    submodule = log
+    
+    # Color moved lines
+    colorMoved = zebra
+    
+    # Tool for viewing diffs
+    tool = vimdiff
+
+[difftool]
+    prompt = false
+
+# ============================================================================
+# STATUS SETTINGS
+# ============================================================================
+
+[status]
+    # Show submodule summary
+    submoduleSummary = true
+    
+    # Show untracked files in directories
+    showUntrackedFiles = all
+
+# ============================================================================
+# LOG SETTINGS
+# ============================================================================
+
+[log]
+    # Show abbreviated commit hash
+    abbrevCommit = true
+    
+    # Date format
+    date = relative
+
+# ============================================================================
+# COLOR SETTINGS
+# ============================================================================
+
+[color]
+    ui = auto
+    branch = auto
+    diff = auto
+    status = auto
+    interactive = auto
+
+[color "branch"]
+    current = yellow reverse
+    local = yellow
+    remote = green
+
+[color "diff"]
+    meta = yellow bold
+    frag = magenta bold
+    old = red
+    new = green
+    whitespace = red reverse
+
+[color "status"]
+    added = green
+    changed = yellow
+    untracked = red
+
+# ============================================================================
+# ALIASES
+# ============================================================================
+
+[alias]
+    # Basic shortcuts
+    st = status
+    co = checkout
+    ci = commit
+    br = branch
+    sw = switch
+    
+    # Enhanced logging
+    lg = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
+    lga = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit --all
+    ll = log --oneline -15
+    last = log -1 HEAD --stat
+    
+    # Branch management
+    branches = branch -a
+    remotes = remote -v
+    tags = tag -l
+    
+    # Stash shortcuts
+    sl = stash list
+    ss = stash save
+    sp = stash pop
+    
+    # Diff shortcuts
+    df = diff
+    dc = diff --cached
+    ds = diff --staged
+    
+    # Commit shortcuts
+    cm = commit -m
+    ca = commit --amend
+    can = commit --amend --no-edit
+    
+    # Push/Pull
+    pom = push origin main
+    plom = pull origin main
+    
+    # Reset shortcuts
+    unstage = reset HEAD --
+    uncommit = reset --soft HEAD~1
+    undo = reset --hard HEAD~1
+    
+    # Show contributors
+    contributors = shortlog -sn
+    
+    # Show today's commits
+    today = log --since=midnight --author='$(git config user.email)' --oneline
+    
+    # Show branches sorted by last commit
+    recent = for-each-ref --sort=-committerdate refs/heads/ --format='%(refname:short) - %(committerdate:relative)'
+    
+    # Find commits by message
+    find = log --all --oneline --grep
+    
+    # Show file history
+    filelog = log -u
+    
+    # Show changed files in commit
+    changed = diff-tree --no-commit-id --name-only -r
+    
+    # Clean up merged branches
+    cleanup = "!git branch --merged | grep -v '\\*\\|main\\|master\\|develop' | xargs -n 1 git branch -d"
+    
+    # Interactive rebase last n commits
+    ri = "!r() { git rebase -i HEAD~$1; }; r"
+    
+    # Create a backup branch
+    backup = "!git branch backup-$(date +%Y%m%d-%H%M%S)"
+    
+    # Show aliases
+    aliases = config --get-regexp alias
+    
+    # Sync fork with upstream
+    sync = "!git fetch upstream && git checkout main && git merge upstream/main"
+    
+    # Quick save (add all, commit WIP)
+    wip = !git add -A && git commit -m 'WIP'
+    
+    # Undo WIP
+    unwip = reset HEAD~1
+
+# ============================================================================
+# CREDENTIAL SETTINGS
+# ============================================================================
+
+[credential]
+    # Cache credentials for 1 hour
+    helper = cache --timeout=3600
+
+# ============================================================================
+# URL SHORTCUTS
+# ============================================================================
+
+[url "git@github.com:"]
+    insteadOf = gh:
+    pushInsteadOf = gh:
+
+[url "git@gitlab.com:"]
+    insteadOf = gl:
+    pushInsteadOf = gl:
+
+[url "git@bitbucket.org:"]
+    insteadOf = bb:
+    pushInsteadOf = bb:
+
+# ============================================================================
+# LFS SETTINGS
+# ============================================================================
+
+[filter "lfs"]
+    clean = git-lfs clean -- %f
+    smudge = git-lfs smudge -- %f
+    process = git-lfs filter-process
+    required = true
+
+# ============================================================================
+# COMMIT SETTINGS
+# ============================================================================
+
+[commit]
+    # Show diff in commit message editor
+    verbose = true
+    
+    # GPG sign commits (enable if using GPG)
+    # gpgsign = true
+
+# ============================================================================
+# TAG SETTINGS
+# ============================================================================
+
+[tag]
+    # Sort tags as version numbers
+    sort = version:refname
+
+# ============================================================================
+# RERERE (Reuse Recorded Resolution)
+# ============================================================================
+
+[rerere]
+    # Remember conflict resolutions
+    enabled = true
+    
+    # Auto-stage resolved files
+    autoUpdate = true
+
+# ============================================================================
+# HELP SETTINGS
+# ============================================================================
+
+[help]
+    # Auto-correct typos
+    autoCorrect = prompt
+
+# ============================================================================
+# SUBMODULE SETTINGS
+# ============================================================================
+
+[submodule]
+    # Recursive submodule updates
+    recurse = true
+
+# ============================================================================
+# PACK SETTINGS (Performance)
+# ============================================================================
+
+[pack]
+    threads = 4
+

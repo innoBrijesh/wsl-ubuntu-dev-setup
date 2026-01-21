@@ -1,0 +1,192 @@
+# ============================================================================
+# BRIJESH-DEVAGENT: VS Code Extensions
+# 
+# Install all extensions with:
+#   cat extensions.txt | grep -v '^#' | grep -v '^$' | xargs -L1 code --install-extension
+#
+# Or run: ./install-vscode-extensions.sh
+# ============================================================================
+
+# ============================================================================
+# ESSENTIAL / CORE
+# ============================================================================
+
+# WSL Support (Critical for Windows + WSL workflow)
+ms-vscode-remote.remote-wsl
+ms-vscode-remote.remote-ssh
+ms-vscode-remote.remote-containers
+ms-vscode-remote.vscode-remote-extensionpack
+
+# Git
+eamodio.gitlens
+mhutchie.git-graph
+donjayamanne.githistory
+
+# Editor Enhancements
+esbenp.prettier-vscode
+EditorConfig.EditorConfig
+streetsidesoftware.code-spell-checker
+wayou.vscode-todo-highlight
+oderwat.indent-rainbow
+mechatroner.rainbow-csv
+aaron-bond.better-comments
+
+# ============================================================================
+# PYTHON
+# ============================================================================
+
+ms-python.python
+ms-python.vscode-pylance
+ms-python.debugpy
+ms-python.black-formatter
+charliermarsh.ruff
+njpwerner.autodocstring
+KevinRose.vsc-python-indent
+ms-toolsai.jupyter
+ms-toolsai.jupyter-keymap
+ms-toolsai.jupyter-renderers
+
+# ============================================================================
+# JAVASCRIPT / TYPESCRIPT / NODE.JS
+# ============================================================================
+
+dbaeumer.vscode-eslint
+esbenp.prettier-vscode
+christian-kohler.npm-intellisense
+christian-kohler.path-intellisense
+eg2.vscode-npm-script
+wix.vscode-import-cost
+steoates.autoimport
+VisualStudioExptTeam.vscodeintellicode
+VisualStudioExptTeam.intellicode-api-usage-examples
+
+# ============================================================================
+# FRAMEWORK SPECIFIC
+# ============================================================================
+
+# Vue.js
+Vue.volar
+
+# React
+dsznajder.es7-react-js-snippets
+
+# Angular
+Angular.ng-template
+
+# NestJS
+ashinzekene.nestjs
+
+# Svelte
+svelte.svelte-vscode
+
+# ============================================================================
+# DOCKER & KUBERNETES
+# ============================================================================
+
+ms-azuretools.vscode-docker
+ms-kubernetes-tools.vscode-kubernetes-tools
+mindaro.mindaro
+
+# ============================================================================
+# INFRASTRUCTURE / DEVOPS
+# ============================================================================
+
+hashicorp.terraform
+ms-vscode.azure-account
+amazonwebservices.aws-toolkit-vscode
+redhat.vscode-yaml
+timonwong.shellcheck
+foxundermoon.shell-format
+
+# ============================================================================
+# DATABASE
+# ============================================================================
+
+mtxr.sqltools
+mtxr.sqltools-driver-mysql
+mtxr.sqltools-driver-pg
+mongodb.mongodb-vscode
+cweijan.vscode-database-client2
+
+# ============================================================================
+# API DEVELOPMENT
+# ============================================================================
+
+humao.rest-client
+rangav.vscode-thunder-client
+42Crunch.vscode-openapi
+
+# ============================================================================
+# HTML / CSS
+# ============================================================================
+
+ecmel.vscode-html-css
+bradlc.vscode-tailwindcss
+pranaygp.vscode-css-peek
+zignd.html-css-class-completion
+
+# ============================================================================
+# MARKDOWN
+# ============================================================================
+
+yzhang.markdown-all-in-one
+davidanson.vscode-markdownlint
+shd101wyy.markdown-preview-enhanced
+bierner.markdown-mermaid
+
+# ============================================================================
+# THEMES & APPEARANCE
+# ============================================================================
+
+zhuangtongfa.material-theme
+PKief.material-icon-theme
+GitHub.github-vscode-theme
+dracula-theme.theme-dracula
+
+# ============================================================================
+# PRODUCTIVITY
+# ============================================================================
+
+formulahendry.code-runner
+alefragnani.project-manager
+alefragnani.Bookmarks
+Gruntfuggly.todo-tree
+ritwickdey.LiveServer
+usernamehw.errorlens
+wmaurer.change-case
+naumovs.color-highlight
+
+# ============================================================================
+# AI ASSISTANTS
+# ============================================================================
+
+# GitHub Copilot (requires subscription)
+GitHub.copilot
+GitHub.copilot-chat
+
+# ============================================================================
+# TESTING
+# ============================================================================
+
+hbenl.vscode-test-explorer
+ms-vscode.test-adapter-converter
+formulahendry.code-coverage
+
+# ============================================================================
+# FRAPPE / ERPNEXT SPECIFIC
+# ============================================================================
+
+# Jinja templating
+samuelcolvin.jinjahtml
+
+# ============================================================================
+# MISC / UTILITIES
+# ============================================================================
+
+mikestead.dotenv
+quicktype.quicktype
+ms-vscode.hexeditor
+redhat.vscode-xml
+tamasfe.even-better-toml
+jock.svg
+
